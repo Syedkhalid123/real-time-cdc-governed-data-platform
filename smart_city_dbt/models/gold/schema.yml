@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fact_orders
+    description: "Final fact table containing latest state of each order"
+
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - not_null
+          - unique
+
+      - name: region
+        description: "Geographic region for RLS and cost attribution"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['APAC', 'EMEA', 'NA']
+
+      - name: order_amount
+        description: "Latest order amount"
+        tests:
+          - not_null
+
+      - name: order_status
+        description: "Current order status"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['PENDING', 'PAID', 'SHIPPED', 'CANCELLED']
+
+      - name: is_cancelled
+        description: "Flag indicating cancelled orders"
+        tests:
+          - not_null
